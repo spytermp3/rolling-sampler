@@ -1,0 +1,19 @@
+name: Build plugin
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put source files in place
+        shell: bash
+        run: mkdir -p src && mv *.cpp *.h src/
+      - name: Configure
+        run: cmake -S . -B build
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RollingSampler-Windows
+          path: build/RollingSampler_artefacts/Release
